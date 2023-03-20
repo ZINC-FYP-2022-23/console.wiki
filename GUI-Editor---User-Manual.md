@@ -1,0 +1,84 @@
+# GUI Editor User Manual
+
+_GUI Editor_ is a user-friendly graphical user interface (GUI) that lets you easily create or edit assignment configurations on ZINC. It features a node-based editor that allows you to construct the grading pipeline with ease. The GUI Editor is now capable of creating C++ and Python assignments for COMP2011, COMP2012, and COMP2211. 
+
+![image](https://user-images.githubusercontent.com/57580593/226251082-c1411fc2-fe64-44c5-b15f-b328942a0f34.png)
+
+This guide will explain the steps to create an assignment in the GUI Editor.
+
+## Entering GUI Editor
+
+1. Go to the left sidebar and press "Assignments"
+2. Select the assignment to configure by pressing the "Configs" button
+3. Press "Add Config" button at the top right corner to create a new assignment.
+   * If you're editing an existing configuration, you can press the "Configuration #..." row instead.
+   ![image](https://user-images.githubusercontent.com/57580593/226252354-f2860e82-cbf8-47e6-8431-050d7c35f154.png)
+4. A "Pick Editor Mode" pop-up will show up. Select the **"GUI Mode"** at the right.
+5. You will enter the first step of the GUI Editor, which is "General Settings".
+   ![image](https://user-images.githubusercontent.com/57580593/226252628-10e80203-ae24-4873-a701-578b26ae1d5b.png)
+
+## Steps in GUI Editor
+
+At the very top of the page, you will see that there are 5 steps that you need to complete.
+
+![image](https://user-images.githubusercontent.com/57580593/226252776-eef5f388-a69f-4380-be8f-a9bd5c1bd894.png)
+
+1. **General Settings** – Overall settings of the entire grading pipeline, submission policies,
+and assignment schedule.
+2. **Pipeline Stages** - Construct the grading pipeline.
+3. **Upload Files** - Upload helpers files, such as driver programs used for grading.
+4. **Test Submission** - Test dummy student submissions to test that the grading pipeline is working.
+5. **Assign Students** - Release the assignment by assigning students to it.
+
+We will explain each step in the below sections.
+
+## General Settings
+
+![image](https://user-images.githubusercontent.com/57580593/226253675-70fb6ed6-6e8e-4fff-8688-48a6e2cb1f7c.png)
+
+There are 3 sections in this step:
+ - **Pipeline Settings** - General configurations across the grading pipeline
+   - **Language** - Specify the language, compiler, and the language version of the assignment
+   - **Helper Files** - Specify whether the grading pipeline stages can access your helper files (to be uploaded in the "Upload Files" step)
+   - **Stage Settings** - Grading pipeline behavior and allocation of computing resources.
+ - **Policy** - Grading policy
+ - **Scheduling** - Schedule of the assignment
+
+Once you've finished configuring the general settings, press the green "Next" button at the top right corner to proceed to the next step.
+
+## Pipeline Stages
+
+![image](https://user-images.githubusercontent.com/57580593/226254422-21bad48c-f1de-4b74-be61-00d95db13af6.png)
+
+In this stage, you can construct the grading pipeline by specifying the execution order of the pipeline stages in the node-based editor.
+
+### Grading Pipeline
+
+ZINC grades an assignment using a **grading pipeline**.
+
+```
+Student submission ──────┐
+                         └────►┌───────────────────────┐
+                               │                       │
+Configuration ────────────────►│    Grading Pipeline   │ ────► Report
+                               │                       │
+                           ┌──►└───────────────────────┘
+Helper files ──────────────┘
+```
+
+The grading pipeline is composed of a series of **pipeline stages**, which are executed sequentially. These stages roughly fall into four categories:
+ - **Pre-Compile** - Usually performs sanity checks before compiling the student submission. For example:
+ - **Compile** - Compiles the student submission
+ - **Grading** - Perform grading on the (compiled) submission.
+ - **Misc Stages** - Usually for post-grading stages or stages that can be executed anywhere in the pipeline. For example:
+    - Score - Accumulates all scores from previous stages
+
+Here's what a typical C++ assignment's grading pipeline would look like:
+
+![image](https://user-images.githubusercontent.com/57580593/226258825-4f005f1b-d6c0-4172-beb0-588ff54d247e.png)
+ 
+1. File Structure Validation - Ensures the student submission has a correct file structure
+2. Diff With Skeleton - Checks if the student accidentally submitted the skeleton code package
+3. Compile - Compiles the student's files and your helper files (e.g. a `main.cpp` program to perform grading) to an executable (e.g. `a.out`)
+4. Standard I/O Test - Runs the executable with different command-line arguments and/or standard input and test whether it outputs correctly
+5. Score - Accumulates the score from "Standard I/O Test" and optionally normalizes it to 100.
