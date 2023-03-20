@@ -82,3 +82,21 @@ Here's what a typical C++ assignment's grading pipeline would look like:
 3. Compile - Compiles the student's files and your helper files (e.g. a `main.cpp` program to perform grading) to an executable (e.g. `a.out`)
 4. Standard I/O Test - Runs the executable with different command-line arguments and/or standard input and test whether it outputs correctly
 5. Score - Accumulates the score from "Standard I/O Test" and optionally normalizes it to 100.
+
+### Constructing the Pipeline
+
+To construct your grading pipeline:
+
+1. Drag a stage block from the "Add New Stage" panel and drop it into the canvas.
+   ![Kazam__00000](https://user-images.githubusercontent.com/57580593/226268948-7218fb32-ac5e-4086-8e92-e6199b79bfa2.gif)
+2. To connect two blocks, drag from the right handle of a block to the left handle of another block
+   ![Kazam__00000](https://user-images.githubusercontent.com/57580593/226269125-c005acf7-5b57-4fee-af81-8010b6e5bce6.gif)
+
+To configure a stage, click on a stage block in the canvas. The corresponding stage settings panel will show up below the canvas.
+
+To tidy up the layout of the graph, you can press the blue button at the top right corner of the canvas:
+
+![Kazam__00000](https://user-images.githubusercontent.com/57580593/226269929-06e7b007-3f8c-404e-aed0-39da9aed2083.gif)
+
+
+
