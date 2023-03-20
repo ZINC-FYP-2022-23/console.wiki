@@ -67,8 +67,8 @@ Helper files ──────────────┘
 ```
 
 The grading pipeline is composed of a series of **pipeline stages**, which are executed sequentially. These stages roughly fall into four categories:
- - **Pre-Compile** - Usually performs sanity checks before compiling the student submission. For example:
- - **Compile** - Compiles the student submission
+ - **Pre-Compile** - Usually performs sanity checks before compiling the student submission.
+ - **Compile** - Compiles the student submission.
  - **Grading** - Perform grading on the (compiled) submission.
  - **Misc Stages** - Usually for post-grading stages or stages that can be executed anywhere in the pipeline. For example:
     - Score - Accumulates all scores from previous stages
