@@ -27,7 +27,7 @@ At the very top of the page, you will see that there are 5 steps that you need t
 and assignment schedule.
 2. **Pipeline Stages** - Construct the grading pipeline.
 3. **Upload Files** - Upload helpers files, such as driver programs used for grading.
-4. **Test Submission** - Test dummy student submissions to test that the grading pipeline is working.
+4. **Test Submission** - Submit dummy student submissions to test that the grading pipeline is working.
 5. **Assign Students** - Release the assignment by assigning students to it.
 
 We will explain each step in the below sections.
