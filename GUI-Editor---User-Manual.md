@@ -98,5 +98,33 @@ To tidy up the layout of the graph, you can press the blue button at the top rig
 
 ![Kazam__00000](https://user-images.githubusercontent.com/57580593/226269929-06e7b007-3f8c-404e-aed0-39da9aed2083.gif)
 
+## Upload Files
 
+![image](https://user-images.githubusercontent.com/57580593/226270271-78342ce2-c69b-4768-af09-562cea4bc9d5.png)
 
+This step lets you upload helper files of this assignment:
+ - **Additional files used for grading** - Driver programs to grade the student submission
+    - e.g. A `main.cpp` file that accepts command-line arguments to specify which test case to run
+ - **Files gave to the students** - Skeleton code of the assignment
+    - You should upload the skeleton code if your grading pipeline has a "Diff With Skeleton" stage
+ - **Files that the students need to submit** - Files that students should submit
+
+## Test Submission
+
+![image](https://user-images.githubusercontent.com/57580593/226271810-75986991-4ed6-4961-80fb-9e5694803f24.png)
+
+This step lets you upload dummy student submissions. ZINC will grade the dummy submissions as if a student submitted them. To ensure that the grading pipeline works correctly, you can upload this assignment's solution and see whether this submission gets a full mark in the grade report.
+
+Depending on the assignment's complexity and ZINC's usage, it may take from 15 seconds to a few minutes for the grading report to generate.
+
+## Assign Students
+
+![image](https://user-images.githubusercontent.com/57580593/226274685-a7f2b9fb-7fa6-4892-9ed0-b529f3e66138.png)
+
+This is the final step of the GUI Editor, where you will assign students from different sections to this configuration. After assigning, the student will see the assignment after the announcement date (previously set in General Settings).
+
+After you're done, press the "Done" button at the top right corner.
+
+![image](https://user-images.githubusercontent.com/57580593/226274934-eddc6fd2-637f-496b-bd11-1f95f22d51e2.png)
+
+You may toggle the "Trigger regrading" switch if you have edited an existing assignment configuration and you'd like to regrade the student submissions.
